@@ -11,3 +11,6 @@
 }
 .header__icon .icon-search,
 .header__icon .icon-account { width: 2.4rem; height: 2.4rem; }
+
+/* Header icons in brand green */
+.header__icons .header__icon, .header__icon--menu { color: #00584B; }
