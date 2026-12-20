@@ -57,6 +57,7 @@
       "type": "virsa-app-bar",
       "settings": {
         "enable": true,
+        "icon": "shopify://shop_images/Screenshot_2026-12-20_at_3.24.10_PM.png",
         "title": "Download the Virsa App",
         "text": "Get FLAT 10% OFF + Free Delivery on the App!",
         "button_label": "Download Now",
