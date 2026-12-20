@@ -39,7 +39,7 @@
 {% stylesheet %}
   .virsa-appbar { padding: 10px 0; }
   .virsa-appbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  @media screen and (min-width: 750px) { .virsa-appbar__inner { padding-left: 70px; padding-right: 70px; } }
+  @media screen and (min-width: 750px) { .virsa-appbar .virsa-appbar__inner.page-width { padding-left: 70px; padding-right: 70px; } }
   .virsa-appbar__left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
   .virsa-appbar__icon { width: 44px; height: 44px; border-radius: 8px; background: #fff; overflow: hidden; flex: none; }
   .virsa-appbar__icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -50,12 +50,12 @@
     display: inline-flex; align-items: center; gap: 9px; flex: none;
     padding: 11px 22px; border-radius: 8px; text-decoration: none;
     background: rgb(var(--color-button)); color: rgb(var(--color-button-text));
-    font-family: var(--font-body-family); font-size: 14px; font-weight: 700; line-height: 18px; letter-spacing: 0.6px;
+    font-family: var(--font-body-family); font-size: 14px; font-weight: 700; line-height: 20px; letter-spacing: 0.6px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); white-space: nowrap;
   }
   .virsa-appbar__btn:hover { filter: brightness(0.97); }
   @media screen and (max-width: 749px) {
-    .virsa-appbar__inner { padding-left: 1.5rem; padding-right: 1.5rem; gap: 10px; }
+    .virsa-appbar .virsa-appbar__inner.page-width { padding-left: 1.5rem; padding-right: 1.5rem; gap: 10px; }
     .virsa-appbar__left { gap: 8px; }
     .virsa-appbar__icon { width: 36px; height: 36px; border-radius: 6px; }
     .virsa-appbar__heading { font-size: 12px; line-height: 15px; margin-bottom: 1px; }
