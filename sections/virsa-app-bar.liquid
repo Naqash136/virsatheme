@@ -1,0 +1,85 @@
+{%- comment -%}
+  Virsa: app download strip under the header (Anveshan layout).
+  Turn it on/off with the "Show strip" setting. Keep it off until the Virsa app is live.
+{%- endcomment -%}
+{%- if section.settings.enable -%}
+  {%- liquid
+    assign link = section.settings.link
+    if request.user_agent contains 'iPhone' and section.settings.ios_link != blank
+      assign link = section.settings.ios_link
+    endif
+  -%}
+  <div class="virsa-appbar color-{{ section.settings.color_scheme }} gradient">
+    <div class="virsa-appbar__inner page-width">
+      <div class="virsa-appbar__left">
+        <div class="virsa-appbar__icon">
+          {%- if section.settings.icon != blank -%}
+            {{ section.settings.icon | image_url: width: 120 | image_tag: loading: 'eager', alt: section.settings.title, width: 44, height: 44 }}
+          {%- elsif settings.logo != blank -%}
+            {{ settings.logo | image_url: width: 120 | image_tag: loading: 'eager', alt: section.settings.title, width: 44, height: 44 }}
+          {%- endif -%}
+        </div>
+        <div class="virsa-appbar__text">
+          {%- if section.settings.title != blank -%}<p class="virsa-appbar__heading">{{ section.settings.title }}</p>{%- endif -%}
+          {%- if section.settings.text != blank -%}<p class="virsa-appbar__sub">{{ section.settings.text }}</p>{%- endif -%}
+        </div>
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <div class="virsa-appbar__right">
+          <a class="virsa-appbar__btn" href="{{ link | default: '#' }}"{% if link != blank %} target="_blank" rel="noopener"{% endif %}>
+            <span>{{ section.settings.button_label }}</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .virsa-appbar { padding: 10px 0; }
+  .virsa-appbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  @media screen and (min-width: 750px) { .virsa-appbar__inner { padding-left: 70px; padding-right: 70px; } }
+  .virsa-appbar__left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+  .virsa-appbar__icon { width: 44px; height: 44px; border-radius: 8px; background: #fff; overflow: hidden; flex: none; }
+  .virsa-appbar__icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .virsa-appbar__text { min-width: 0; }
+  .virsa-appbar__heading { margin: 0 0 3px; font-family: var(--font-body-family); font-size: 16px; font-weight: 700; line-height: 20px; letter-spacing: 0.2px; color: rgb(var(--color-foreground)); }
+  .virsa-appbar__sub { margin: 0; font-family: var(--font-body-family); font-size: 13px; font-weight: 500; line-height: 16px; letter-spacing: 0.6px; color: rgba(var(--color-foreground), 0.9); }
+  .virsa-appbar__btn {
+    display: inline-flex; align-items: center; gap: 9px; flex: none;
+    padding: 11px 22px; border-radius: 8px; text-decoration: none;
+    background: rgb(var(--color-button)); color: rgb(var(--color-button-text));
+    font-family: var(--font-body-family); font-size: 14px; font-weight: 700; line-height: 18px; letter-spacing: 0.6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18); white-space: nowrap;
+  }
+  .virsa-appbar__btn:hover { filter: brightness(0.97); }
+  @media screen and (max-width: 749px) {
+    .virsa-appbar__inner { padding-left: 1.5rem; padding-right: 1.5rem; gap: 10px; }
+    .virsa-appbar__left { gap: 8px; }
+    .virsa-appbar__icon { width: 36px; height: 36px; border-radius: 6px; }
+    .virsa-appbar__heading { font-size: 12px; line-height: 15px; margin-bottom: 1px; }
+    .virsa-appbar__sub { font-size: 10px; line-height: 13px; letter-spacing: 0.3px; }
+    .virsa-appbar__btn { padding: 7px 10px; font-size: 11px; line-height: 14px; gap: 5px; }
+    .virsa-appbar__btn svg { width: 10px; height: 10px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "App download strip",
+  "class": "app-download-bar-section",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "checkbox", "id": "enable", "label": "Show strip", "info": "Turn off until the Virsa app is live.", "default": false },
+    { "type": "image_picker", "id": "icon", "label": "App icon", "info": "44 x 44 px. Uses the store logo if empty." },
+    { "type": "text", "id": "title", "label": "Heading", "default": "Download the Virsa App" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Get FLAT 10% OFF on the App!" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Download Now" },
+    { "type": "url", "id": "link", "label": "Google Play / default link" },
+    { "type": "url", "id": "ios_link", "label": "App Store link", "info": "Shown to iPhone visitors." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Colour scheme", "default": "scheme-6" }
+  ],
+  "presets": [{ "name": "App download strip" }]
+}
+{% endschema %}
