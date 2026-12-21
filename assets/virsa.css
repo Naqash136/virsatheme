@@ -2,7 +2,7 @@
 
 /* Announcement bar: 37px tall like reference */
 .utility-bar .announcement-bar__message { min-height: 3.7rem; }
-.utility-bar .announcement-bar__message span { position: relative; top: -1px; }
+@media screen and (min-width: 750px) { .utility-bar .announcement-bar__message span { position: relative; top: -1px; } }
 
 /* Header: logo left, menu centred on the page, icons right */
 @media screen and (min-width: 990px) {
@@ -17,3 +17,8 @@ sticky-header.header-wrapper { box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05); }
 
 /* Header icons in brand green */
 .header__icons .header__icon, .header__icon--menu { color: #00584B; }
+
+/* Mobile/tablet header side padding like reference */
+@media screen and (max-width: 989px) {
+  .header { padding-left: 15px; padding-right: 15px; }
+}
