@@ -20,5 +20,5 @@ sticky-header.header-wrapper { box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05); }
 
 /* Mobile/tablet header side padding like reference */
 @media screen and (max-width: 989px) {
-  .header.header { padding-left: 15px; padding-right: 15px; }
+  .header-wrapper .header { padding-left: 15px; padding-right: 15px; }
 }
