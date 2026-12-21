@@ -47,8 +47,8 @@
                 {%- else -%}
                   <a href="{{ routes.account_login_url }}" class="menu-drawer__hello-cta">{{ section.settings.drawer_hello_button | escape }}</a>
                 {%- endif -%}
-              {%- elsif section.settings.drawer_hello_button_link != blank -%}
-                <a href="{{ section.settings.drawer_hello_button_link }}" class="menu-drawer__hello-cta">{{ section.settings.drawer_hello_button | escape }}</a>
+              {%- elsif section.settings.drawer_hello_button != blank -%}
+                <a href="{{ section.settings.drawer_hello_button_link | default: routes.account_login_url }}" class="menu-drawer__hello-cta">{{ section.settings.drawer_hello_button | escape }}</a>
               {%- endif -%}
             </div>
           {%- endif -%}
