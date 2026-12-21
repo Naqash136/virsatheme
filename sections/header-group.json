@@ -50,8 +50,157 @@
         "enable_language_selector": false,
         "margin_bottom": 0,
         "padding_top": 4,
-        "padding_bottom": 4
-      }
+        "padding_bottom": 4,
+        "mobile_menu": "mobile-menu"
+      },
+      "blocks": {
+        "menu_icon_1": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "All Products",
+            "icon": "all"
+          }
+        },
+        "menu_icon_2": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Healthy Gifting",
+            "icon": "gift"
+          }
+        },
+        "menu_icon_3": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "A2 Ghee",
+            "icon": "ghee"
+          }
+        },
+        "menu_icon_4": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Wood-Pressed Oils",
+            "icon": "oil"
+          }
+        },
+        "menu_icon_5": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Atta",
+            "icon": "atta"
+          }
+        },
+        "menu_icon_6": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Healthy Combo",
+            "icon": "combo"
+          }
+        },
+        "menu_icon_7": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Healthy Combo Packs",
+            "icon": "combo"
+          }
+        },
+        "menu_icon_8": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Shop",
+            "icon": "shop"
+          }
+        },
+        "menu_icon_9": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Family Value Deal",
+            "icon": "family"
+          }
+        },
+        "menu_icon_10": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Superfoods",
+            "icon": "superfood"
+          }
+        },
+        "menu_icon_11": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Virsa Gift Card",
+            "icon": "giftcard"
+          }
+        },
+        "menu_icon_12": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Shop Under Rs. 499",
+            "icon": "price"
+          }
+        },
+        "menu_icon_13": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Shop Under Rs. 999",
+            "icon": "price"
+          }
+        },
+        "menu_icon_14": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Virsa Health Partner",
+            "icon": "partner"
+          }
+        },
+        "menu_icon_15": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Blogs",
+            "icon": "blog"
+          }
+        },
+        "menu_icon_16": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Healthy Recipes",
+            "icon": "recipe"
+          }
+        },
+        "menu_icon_17": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Medicinal Recipes",
+            "icon": "leaf"
+          }
+        },
+        "menu_icon_18": {
+          "type": "menu_icon",
+          "settings": {
+            "title": "Virsa Blogs",
+            "icon": "blog"
+          }
+        }
+      },
+      "block_order": [
+        "menu_icon_1",
+        "menu_icon_2",
+        "menu_icon_3",
+        "menu_icon_4",
+        "menu_icon_5",
+        "menu_icon_6",
+        "menu_icon_7",
+        "menu_icon_8",
+        "menu_icon_9",
+        "menu_icon_10",
+        "menu_icon_11",
+        "menu_icon_12",
+        "menu_icon_13",
+        "menu_icon_14",
+        "menu_icon_15",
+        "menu_icon_16",
+        "menu_icon_17",
+        "menu_icon_18"
+      ]
     },
     "virsa_app_bar": {
       "type": "virsa-app-bar",

@@ -502,7 +502,7 @@
 {
   "name": "t:sections.header.name",
   "class": "section-header",
-  "max_blocks": 3,
+  "max_blocks": 40,
   "settings": [
     {
       "type": "select",
@@ -550,6 +550,12 @@
       "id": "menu",
       "default": "main-menu",
       "label": "t:sections.header.settings.menu.label"
+    },
+    {
+      "type": "link_list",
+      "id": "mobile_menu",
+      "label": "Mobile drawer menu",
+      "info": "Optional. Menu shown in the mobile slide-out drawer. Leave empty to use the main menu."
     },
     {
       "type": "select",
@@ -676,11 +682,105 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Mobile drawer"
+    },
+    {
+      "type": "checkbox",
+      "id": "drawer_hello_enable",
+      "label": "Show welcome card",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "drawer_hello_title",
+      "label": "Welcome title",
+      "default": "Hey there 👋"
+    },
+    {
+      "type": "text",
+      "id": "drawer_hello_title_customer",
+      "label": "Welcome title for signed-in customers",
+      "info": "[name] is replaced with the customer's first name.",
+      "default": "Hi [name] 👋"
+    },
+    {
+      "type": "text",
+      "id": "drawer_hello_text",
+      "label": "Welcome text",
+      "default": "Pure food from our farms."
+    },
+    {
+      "type": "text",
+      "id": "drawer_hello_button",
+      "label": "Button label",
+      "default": "Log in"
+    },
+    {
+      "type": "text",
+      "id": "drawer_hello_button_customer",
+      "label": "Button label for signed-in customers",
+      "default": "Account"
+    },
+    {
+      "type": "url",
+      "id": "drawer_hello_button_link",
+      "label": "Button link when customer accounts are off"
+    },
+    {
+      "type": "text",
+      "id": "drawer_footer_text",
+      "label": "Footer text",
+      "default": "Healthy living starts here"
     }
   ],
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "menu_icon",
+      "name": "Menu icon",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Menu item name",
+          "info": "Type the menu item exactly as it appears in your menu, e.g. Healthy Combo. The icon shows next to it in the dropdown and in the mobile drawer."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Icon image",
+          "info": "Square image, at least 84 x 84 px. Overrides the built-in icon."
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Built-in icon",
+          "default": "leaf",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "all", "label": "All products (grid)" },
+            { "value": "gift", "label": "Gift box" },
+            { "value": "ghee", "label": "Ghee jar" },
+            { "value": "oil", "label": "Oil bottle" },
+            { "value": "atta", "label": "Flour bag" },
+            { "value": "combo", "label": "Combo pack" },
+            { "value": "shop", "label": "Shopping bag" },
+            { "value": "family", "label": "Family" },
+            { "value": "superfood", "label": "Superfood bowl" },
+            { "value": "giftcard", "label": "Gift card" },
+            { "value": "price", "label": "Price tag" },
+            { "value": "partner", "label": "Heart / partner" },
+            { "value": "blog", "label": "Blog" },
+            { "value": "recipe", "label": "Recipe (chef hat)" },
+            { "value": "leaf", "label": "Leaf" }
+          ]
+        }
+      ]
     }
   ]
 }

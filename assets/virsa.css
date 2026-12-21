@@ -23,3 +23,18 @@ sticky-header.header-wrapper { box-shadow: 0 2px 3px rgba(0, 0, 0, 0.05); }
   .header-wrapper .header { padding-left: 15px; padding-right: 15px; }
   .header-wrapper .header__heading-link { padding-top: 0; }
 }
+
+/* Desktop menu + dropdown (matches reference) */
+.header__inline-menu .header__menu-item:hover span,
+.header__inline-menu .header__submenu .header__menu-item,
+.header__inline-menu .header__submenu .header__menu-item:hover { text-decoration: none; }
+.header__inline-menu summary.header__menu-item .icon-caret {
+  position: static; display: inline-block; flex: none; width: 10px; height: 6px; margin-left: 4px; vertical-align: middle;
+}
+.header__inline-menu .header__submenu.global-settings-popup { border: 0; }
+.header__inline-menu .header__submenu .header__menu-item { justify-content: flex-start; padding: 0.75rem 1rem; }
+.header__inline-menu .header__submenu li:not(:last-child) { border-bottom: 1px solid #f9faf9; }
+.header__submenu .header__menu-item .virsa-micon {
+  flex: none; display: block; width: 28px; height: 28px; margin-right: 0.5rem; color: #00584b; object-fit: contain;
+}
+.header__submenu .header__menu-item .virsa-micon svg { display: block; width: 100%; height: 100%; }

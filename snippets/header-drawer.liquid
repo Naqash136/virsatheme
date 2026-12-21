@@ -29,16 +29,46 @@
     <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
       <div class="menu-drawer__inner-container">
         <div class="menu-drawer__navigation-container">
+          {%- if section.settings.drawer_hello_enable -%}
+            <div class="menu-drawer__hello">
+              <div class="menu-drawer__hello-text">
+                {%- if customer and customer.first_name != blank -%}
+                  <p class="menu-drawer__hello-title">{{ section.settings.drawer_hello_title_customer | replace: '[name]', customer.first_name | escape }}</p>
+                {%- else -%}
+                  <p class="menu-drawer__hello-title">{{ section.settings.drawer_hello_title | escape }}</p>
+                {%- endif -%}
+                {%- if section.settings.drawer_hello_text != blank -%}
+                  <p class="menu-drawer__hello-sub">{{ section.settings.drawer_hello_text | escape }}</p>
+                {%- endif -%}
+              </div>
+              {%- if shop.customer_accounts_enabled -%}
+                {%- if customer -%}
+                  <a href="{{ routes.account_url }}" class="menu-drawer__hello-cta">{{ section.settings.drawer_hello_button_customer | escape }}</a>
+                {%- else -%}
+                  <a href="{{ routes.account_login_url }}" class="menu-drawer__hello-cta">{{ section.settings.drawer_hello_button | escape }}</a>
+                {%- endif -%}
+              {%- elsif section.settings.drawer_hello_button_link != blank -%}
+                <a href="{{ section.settings.drawer_hello_button_link }}" class="menu-drawer__hello-cta">{{ section.settings.drawer_hello_button | escape }}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
           <nav class="menu-drawer__navigation">
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
-              {%- for link in section.settings.menu.links -%}
-                <li>
+              {%- liquid
+                assign drawer_menu = section.settings.menu
+                if section.settings.mobile_menu != blank
+                  assign drawer_menu = section.settings.mobile_menu
+                endif
+              -%}
+              {%- for link in drawer_menu.links -%}
+                <li style="--i: {{ forloop.index0 }}">
                   {%- if link.links != blank -%}
                     <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">
                       <summary
                         id="HeaderDrawer-{{ link.handle }}"
                         class="menu-drawer__menu-item list-menu__item link link--text focus-inset{% if link.child_active %} menu-drawer__menu-item--active{% endif %}"
                       >
+                        {%- render 'virsa-menu-icon', title: link.title, section: section -%}
                         {{ link.title | escape }}
                         <span class="svg-wrapper">
                           {{- 'icon-arrow.svg' | inline_asset_content -}}
@@ -71,6 +101,7 @@
                                       aria-current="page"
                                     {% endif %}
                                   >
+                                    {%- render 'virsa-menu-icon', title: childlink.title, section: section -%}
                                     {{ childlink.title | escape }}
                                   </a>
                                 {%- else -%}
@@ -79,6 +110,7 @@
                                       id="HeaderDrawer-{{ link.handle }}-{{ childlink.handle }}"
                                       class="menu-drawer__menu-item link link--text list-menu__item focus-inset"
                                     >
+                                      {%- render 'virsa-menu-icon', title: childlink.title, section: section -%}
                                       {{ childlink.title | escape }}
                                       <span class="svg-wrapper">
                                         {{- 'icon-arrow.svg' | inline_asset_content -}}
@@ -115,6 +147,7 @@
                                                 aria-current="page"
                                               {% endif %}
                                             >
+                                              {%- render 'virsa-menu-icon', title: grandchildlink.title, section: section -%}
                                               {{ grandchildlink.title | escape }}
                                             </a>
                                           </li>
@@ -138,6 +171,7 @@
                         aria-current="page"
                       {% endif %}
                     >
+                      {%- render 'virsa-menu-icon', title: link.title, section: section -%}
                       {{ link.title | escape }}
                     </a>
                   {%- endif -%}
@@ -269,6 +303,9 @@
                 {%- endif -%}
               </ul>
             {% endif %}
+            {%- if section.settings.drawer_footer_text != blank -%}
+              <p class="menu-drawer__tagline">{{ section.settings.drawer_footer_text | escape }}</p>
+            {%- endif -%}
           </div>
         </div>
       </div>
