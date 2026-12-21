@@ -56,8 +56,11 @@
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
               {%- liquid
                 assign drawer_menu = section.settings.menu
-                if section.settings.mobile_menu != blank
-                  assign drawer_menu = section.settings.mobile_menu
+                if section.settings.mobile_menu_handle != blank
+                  assign mobile_list = linklists[section.settings.mobile_menu_handle]
+                  if mobile_list.links.size > 0
+                    assign drawer_menu = mobile_list
+                  endif
                 endif
               -%}
               {%- for link in drawer_menu.links -%}
