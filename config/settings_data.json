@@ -215,7 +215,7 @@
   },
   "presets": {
     "Dawn": {
-      "logo_width": 150,
+      "logo_width": 88,
       "customer_account_menu": "customer-account-main-menu",
       "color_schemes": {
         "scheme-1": {
